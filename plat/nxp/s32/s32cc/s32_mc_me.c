@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2025 NXP
+ * Copyright 2019-2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -504,6 +504,18 @@ void s32_turn_off_core(uint8_t part, uint8_t core)
 		;
 
 	s32_reset_core(part, core);
+}
+
+void s32_turn_off_mcores(uint32_t skip_mask)
+{
+	int i;
+
+	for (i = PLATFORM_M7_CORE_COUNT - 1; i >= 0; i--) {
+		if (skip_mask & BIT_32(i))
+			continue;
+
+		s32_turn_off_core(S32_MC_ME_CM7_PART, i);
+	}
 }
 
 void s32_disable_cofb_clk(uint8_t part, uint32_t keep_blocks)
